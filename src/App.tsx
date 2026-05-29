@@ -2,12 +2,16 @@ import { Canvas } from '@react-three/fiber'
 import { Dashboard } from './components/Layout/Dashboard'
 import { Globe } from './components/Earth/Globe'
 import { Stars } from './components/Earth/Stars'
+import { CityMarkers } from './components/Earth/CityMarkers'
+import { AttackLines } from './components/Earth/AttackLines'
 
 function EarthScene() {
   return (
     <Canvas camera={{ position: [0, 0, 5], fov: 45 }}>
       <Stars />
       <Globe />
+      <CityMarkers />
+      <AttackLines />
     </Canvas>
   )
 }
