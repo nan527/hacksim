@@ -6,6 +6,7 @@ import { CityMarkers } from './components/Earth/CityMarkers'
 import { AttackLines } from './components/Earth/AttackLines'
 import { Terminal } from './components/Terminal/Terminal'
 import { MetricsPanel } from './components/Metrics/MetricsPanel'
+import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts'
 
 function EarthScene() {
   return (
@@ -19,6 +20,8 @@ function EarthScene() {
 }
 
 function App() {
+  useKeyboardShortcuts()
+
   return (
     <Dashboard
       earth={<EarthScene />}
