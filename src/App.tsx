@@ -9,6 +9,7 @@ import { MetricsPanel } from './components/Metrics/MetricsPanel'
 import { FaceCanvas } from './components/FaceMask/FaceCanvas'
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts'
 import { useMediaPipeHands } from './hooks/useMediaPipeHands'
+import { useSpeechRecognition } from './hooks/useSpeechRecognition'
 
 function EarthScene() {
   return (
@@ -24,6 +25,7 @@ function EarthScene() {
 function App() {
   useKeyboardShortcuts()
   useMediaPipeHands()
+  useSpeechRecognition()
 
   return (
     <Dashboard
