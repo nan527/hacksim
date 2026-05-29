@@ -1,0 +1,72 @@
+<h2>模块 3: 终端模拟器</h2>
+<p class="subtitle">仿 Kali Linux 终端</p>
+
+<div style="background:#0a0a0a;border:1px solid #00ff4133;padding:15px;font-family:monospace;color:#00ff41;margin-bottom:20px;font-size:11px;">
+  <div style="opacity:0.5;margin-bottom:8px;">root@hacksim:~#</div>
+  <div style="margin-bottom:4px;">$ nmap -sV 192.168.1.0/24</div>
+  <div style="opacity:0.6;font-size:10px;margin-bottom:8px;">
+    Starting Nmap 7.94 ( https://nmap.org )<br>
+    Scanning 256 hosts...<br>
+    <span style="color:#00ff41;">[■■■■■■■■■■■■■■■■■■■■] 100%</span>
+  </div>
+  <div style="margin-bottom:4px;">$ ssh root@target-server</div>
+  <div style="opacity:0.6;font-size:10px;margin-bottom:8px;">
+    password: ********<br>
+    <span style="color:#ffff00;">Access Granted</span><br>
+    Last login: Thu May 29 2026
+  </div>
+  <div style="margin-bottom:4px;">$ ./exploit --payload=reverse_shell</div>
+  <div style="opacity:0.6;font-size:10px;">
+    <span style="color:#ff6e40;">[*] Sending payload...</span><br>
+    <span style="color:#00ff41;">[+] Shell obtained!</span>
+  </div>
+  <div style="margin-top:8px;animation:blink 1s infinite;">█</div>
+</div>
+
+<div class="section">
+  <h3>预设命令</h3>
+  <table style="width:100%;color:#00ff41;font-family:monospace;font-size:12px;border-collapse:collapse;">
+    <tr style="border-bottom:1px solid #00ff4133;">
+      <td style="padding:6px;">hack --target [IP]</td>
+      <td style="padding:6px;opacity:0.6;">模拟渗透攻击序列</td>
+    </tr>
+    <tr style="border-bottom:1px solid #00ff4133;">
+      <td style="padding:6px;">scan --network</td>
+      <td style="padding:6px;opacity:0.6;">模拟网络扫描 + 进度条</td>
+    </tr>
+    <tr style="border-bottom:1px solid #00ff4133;">
+      <td style="padding:6px;">crack --password</td>
+      <td style="padding:6px;opacity:0.6;">密码破解动画 + ACCESS GRANTED</td>
+    </tr>
+    <tr style="border-bottom:1px solid #00ff4133;">
+      <td style="padding:6px;">download --files</td>
+      <td style="padding:6px;opacity:0.6;">假文件传输进度条</td>
+    </tr>
+    <tr style="border-bottom:1px solid #00ff4133;">
+      <td style="padding:6px;">shield --up</td>
+      <td style="padding:6px;opacity:0.6;">启动防火墙动画</td>
+    </tr>
+    <tr>
+      <td style="padding:6px;">help</td>
+      <td style="padding:6px;opacity:0.6;">显示所有可用命令</td>
+    </tr>
+  </table>
+</div>
+
+<div class="section">
+  <h3>特效</h3>
+  <div style="display:flex;gap:8px;font-family:monospace;font-size:10px;color:#00ff41;">
+    <div style="flex:1;border:1px solid #00ff4133;padding:8px;">
+      <div style="opacity:0.5;margin-bottom:4px;">打字机效果</div>
+      字符逐个显示，带随机延迟，模拟真实输入
+    </div>
+    <div style="flex:1;border:1px solid #00ff4133;padding:8px;">
+      <div style="opacity:0.5;margin-bottom:4px;">进度条</div>
+      [■■■■■□□□□□] 动画，支持百分比显示
+    </div>
+    <div style="flex:1;border:1px solid #00ff4133;padding:8px;">
+      <div style="opacity:0.5;margin-bottom:4px;">代码雨</div>
+      背景 Matrix 数字雨效果，可开关
+    </div>
+  </div>
+</div>

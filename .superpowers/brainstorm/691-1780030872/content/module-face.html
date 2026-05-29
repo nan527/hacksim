@@ -1,0 +1,63 @@
+<h2>模块 2: 人脸识别 + 黑客面具</h2>
+<p class="subtitle">摄像头实时面具叠加</p>
+
+<div style="background:#0a0a0a;border:1px solid #00ff4133;padding:20px;font-family:monospace;color:#00ff41;margin-bottom:20px;">
+  <div style="text-align:center;font-size:12px;opacity:0.6;margin-bottom:10px;">FACE MODULE PIPELINE</div>
+  <div style="display:flex;align-items:center;gap:6px;font-size:10px;">
+    <div style="border:1px solid #00ff4133;padding:6px;text-align:center;">Webcam<br>Stream</div>
+    <div style="color:#00ff41;">→</div>
+    <div style="border:1px solid #00ff4133;padding:6px;text-align:center;">MediaPipe<br>Face Mesh<br><span style="opacity:0.5;font-size:8px;">468 landmarks</span></div>
+    <div style="color:#00ff41;">→</div>
+    <div style="border:1px solid #00ff4133;padding:6px;text-align:center;">Mask<br>Overlay<br><span style="opacity:0.5;font-size:8px;">Canvas 2D</span></div>
+    <div style="color:#00ff41;">→</div>
+    <div style="border:1px solid #00ff4133;padding:6px;text-align:center;">Output<br>Display</div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>面具样式（可切换）</h3>
+  <div style="display:flex;gap:10px;">
+    <div style="flex:1;border:1px solid #00ff4133;padding:10px;text-align:center;font-family:monospace;color:#00ff41;">
+      <div style="font-size:24px;margin-bottom:6px;">🎭</div>
+      <div style="font-size:11px;">Anonymous</div>
+      <div style="font-size:9px;opacity:0.5;">V for Vendetta</div>
+    </div>
+    <div style="flex:1;border:1px solid #00ff4133;padding:10px;text-align:center;font-family:monospace;color:#00ff41;">
+      <div style="font-size:24px;margin-bottom:6px;">💀</div>
+      <div style="font-size:11px;">Skull</div>
+      <div style="font-size:9px;opacity:0.5;">骷髅面具</div>
+    </div>
+    <div style="flex:1;border:1px solid #00ff4133;padding:10px;text-align:center;font-family:monospace;color:#00ff41;">
+      <div style="font-size:24px;margin-bottom:6px;">🤖</div>
+      <div style="font-size:11px;">Cyber</div>
+      <div style="font-size:9px;opacity:0.5;">赛博面具</div>
+    </div>
+    <div style="flex:1;border:1px solid #00ff4133;padding:10px;text-align:center;font-family:monospace;color:#00ff41;">
+      <div style="font-size:24px;margin-bottom:6px;">🟢</div>
+      <div style="font-size:11px;">Matrix</div>
+      <div style="font-size:9px;opacity:0.5;">矩阵代码脸</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>实现方式</h3>
+  <table style="width:100%;color:#00ff41;font-family:monospace;font-size:12px;border-collapse:collapse;">
+    <tr style="border-bottom:1px solid #00ff4133;">
+      <td style="padding:6px;opacity:0.6;">人脸检测</td>
+      <td style="padding:6px;">MediaPipe Face Mesh — 468 个面部关键点</td>
+    </tr>
+    <tr style="border-bottom:1px solid #00ff4133;">
+      <td style="padding:6px;opacity:0.6;">面具渲染</td>
+      <td style="padding:6px;">Canvas 2D 叠加，根据关键点位置/缩放/旋转实时变换</td>
+    </tr>
+    <tr style="border-bottom:1px solid #00ff4133;">
+      <td style="padding:6px;opacity:0.6;">面具素材</td>
+      <td style="padding:6px;">SVG 矢量图，支持任意缩放不失真</td>
+    </tr>
+    <tr>
+      <td style="padding:6px;opacity:0.6;">切换方式</td>
+      <td style="padding:6px;">键盘数字键 1-4 或右侧面板点击切换</td>
+    </tr>
+  </table>
+</div>

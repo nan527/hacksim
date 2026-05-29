@@ -1,0 +1,74 @@
+<h2>架构方案</h2>
+<p class="subtitle">选择项目的整体技术架构</p>
+
+<div class="cards">
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0a0a0a;padding:15px;font-family:monospace;font-size:10px;color:#00ff41;">
+      <div style="text-align:center;">
+        <div style="border:1px solid #00ff4166;padding:6px;margin-bottom:8px;">React App</div>
+        <div style="display:flex;gap:4px;margin-bottom:8px;">
+          <div style="flex:1;border:1px solid #00ff4144;padding:4px;font-size:8px;">Three.js<br>Earth</div>
+          <div style="flex:1;border:1px solid #00ff4144;padding:4px;font-size:8px;">WebGL<br>Effects</div>
+          <div style="flex:1;border:1px solid #00ff4144;padding:4px;font-size:8px;">Canvas<br>UI</div>
+        </div>
+        <div style="font-size:8px;opacity:0.5;">单页面 · 全客户端渲染</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>方案 A: 纯前端 SPA</h3>
+      <p>React + Three.js + 所有逻辑在浏览器端运行。无后端依赖，部署简单（静态托管），开发速度快。</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>优势</h4><ul><li>零后端成本</li><li>一键部署到 Vercel/Netlify</li><li>开发迭代快</li></ul></div>
+        <div class="cons"><h4>劣势</h4><ul><li>人脸识别依赖浏览器 API</li><li>语音识别用 Web Speech API（精度一般）</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0a0a0a;padding:15px;font-family:monospace;font-size:10px;color:#00ff41;">
+      <div style="text-align:center;">
+        <div style="border:1px solid #00ff4166;padding:6px;margin-bottom:8px;">React Frontend</div>
+        <div style="display:flex;gap:4px;margin-bottom:8px;">
+          <div style="flex:1;border:1px solid #00ff4144;padding:4px;font-size:8px;">Three.js</div>
+          <div style="flex:1;border:1px solid #00ff4144;padding:4px;font-size:8px;">TensorFlow.js</div>
+          <div style="flex:1;border:1px solid #00ff4144;padding:4px;font-size:8px;">Web APIs</div>
+        </div>
+        <div style="border-top:1px dashed #00ff4133;padding-top:6px;font-size:8px;opacity:0.5;">
+          ML 模型在浏览器端运行（WebGL 加速）
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>方案 B: 前端 + 浏览器端 AI</h3>
+      <p>React + Three.js + TensorFlow.js/MediaPipe。人脸识别和手势识别在浏览器端用 ML 模型运行，无需服务器。</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>优势</h4><ul><li>人脸识别更精准（MediaPipe）</li><li>手势识别更可靠</li><li>仍无需后端</li></ul></div>
+        <div class="cons"><h4>劣势</h4><ul><li>ML 模型体积较大（~5MB）</li><li>首次加载需下载模型</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0a0a0a;padding:15px;font-family:monospace;font-size:10px;color:#00ff41;">
+      <div style="text-align:center;">
+        <div style="border:1px solid #00ff4166;padding:6px;margin-bottom:8px;">React Frontend</div>
+        <div style="display:flex;gap:4px;margin-bottom:8px;">
+          <div style="flex:1;border:1px solid #00ff4144;padding:4px;font-size:8px;">Three.js</div>
+          <div style="flex:1;border:1px solid #00ff4144;padding:4px;font-size:8px;">MediaPipe</div>
+        </div>
+        <div style="border:1px solid #ff6e4066;padding:4px;margin-bottom:4px;font-size:8px;color:#ff6e40;">
+          Express API Server
+        </div>
+        <div style="font-size:8px;opacity:0.5;">语音处理 · 数据持久化 · 扩展性</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>方案 C: 前端 + Node 后端</h3>
+      <p>React + Three.js + MediaPipe + Express。语音命令走后端 STT，支持数据持久化和后续扩展。</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>优势</h4><ul><li>语音识别更精准</li><li>可保存配置/录像</li><li>扩展性强</li></ul></div>
+        <div class="cons"><h4>劣势</h4><ul><li>需要部署后端</li><li>开发复杂度高</li><li>增加运维成本</li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>

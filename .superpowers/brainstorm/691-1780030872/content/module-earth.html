@@ -1,0 +1,64 @@
+<h2>模块 1: 3D 地球 + 攻击模拟</h2>
+<p class="subtitle">核心视觉模块</p>
+
+<div style="background:#0a0a0a;border:1px solid #00ff4133;padding:20px;font-family:monospace;color:#00ff41;margin-bottom:20px;">
+  <div style="text-align:center;font-size:12px;opacity:0.6;margin-bottom:10px;">EARTH MODULE ARCHITECTURE</div>
+  <div style="display:flex;gap:8px;font-size:10px;">
+    <div style="flex:1;border:1px solid #00ff4133;padding:8px;">
+      <div style="opacity:0.5;margin-bottom:4px;">Globe</div>
+      <div style="font-size:8px;line-height:1.6;">
+        • Three.js Sphere + 地球贴图<br>
+        • 大气层光晕 (ShaderMaterial)<br>
+        • 星空背景粒子<br>
+        • 鼠标拖拽旋转<br>
+        • 滚轮/双指缩放
+      </div>
+    </div>
+    <div style="flex:1;border:1px solid #00ff4133;padding:8px;">
+      <div style="opacity:0.5;margin-bottom:4px;">Attack Lines</div>
+      <div style="font-size:8px;line-height:1.6;">
+        • 贝塞尔曲线连接城市<br>
+        • 粒子沿线移动动画<br>
+        • 随机生成攻击源/目标<br>
+        • 弧线高度可调<br>
+        • 颜色: 绿→黄→红 渐变
+      </div>
+    </div>
+    <div style="flex:1;border:1px solid #00ff4133;padding:8px;">
+      <div style="opacity:0.5;margin-bottom:4px;">City Markers</div>
+      <div style="font-size:8px;line-height:1.6;">
+        • 主要城市坐标点<br>
+        • 脉冲光圈动画<br>
+        • 悬停显示城市名<br>
+        • 被攻击时闪烁红光<br>
+        • 点击触发攻击动画
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>交互控制</h3>
+  <table style="width:100%;color:#00ff41;font-family:monospace;font-size:12px;border-collapse:collapse;">
+    <tr style="border-bottom:1px solid #00ff4133;">
+      <td style="padding:6px;opacity:0.6;">鼠标拖拽</td>
+      <td style="padding:6px;">旋转地球</td>
+    </tr>
+    <tr style="border-bottom:1px solid #00ff4133;">
+      <td style="padding:6px;opacity:0.6;">滚轮</td>
+      <td style="padding:6px;">缩放</td>
+    </tr>
+    <tr style="border-bottom:1px solid #00ff4133;">
+      <td style="padding:6px;opacity:0.6;">握拳手势</td>
+      <td style="padding:6px;">触发随机攻击线路</td>
+    </tr>
+    <tr style="border-bottom:1px solid #00ff4133;">
+      <td style="padding:6px;opacity:0.6;">张开手掌</td>
+      <td style="padding:6px;">暂停/恢复动画</td>
+    </tr>
+    <tr>
+      <td style="padding:6px;opacity:0.6;">语音 "hack"</td>
+      <td style="padding:6px;">触发全球攻击序列</td>
+    </tr>
+  </table>
+</div>

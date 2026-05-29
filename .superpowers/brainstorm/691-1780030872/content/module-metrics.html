@@ -1,0 +1,47 @@
+<h2>模块 4: 数据可视化面板</h2>
+<p class="subtitle">实时跳动的指标 + 网络拓扑</p>
+
+<div style="background:#0a0a0a;border:1px solid #00ff4133;padding:20px;font-family:monospace;color:#00ff41;margin-bottom:20px;font-size:10px;">
+  <div style="text-align:center;font-size:12px;opacity:0.6;margin-bottom:10px;">METRICS DASHBOARD</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+    <!-- 指标卡片 -->
+    <div style="border:1px solid #00ff4133;padding:8px;">
+      <div style="opacity:0.5;font-size:9px;">PACKETS/SEC</div>
+      <div style="font-size:18px;text-shadow:0 0 8px #00ff41;">12,847</div>
+      <div style="font-size:8px;color:#00ff41;">▲ 23% ▲</div>
+    </div>
+    <div style="border:1px solid #00ff4133;padding:8px;">
+      <div style="opacity:0.5;font-size:9px;">ACTIVE THREATS</div>
+      <div style="font-size:18px;color:#ff6e40;text-shadow:0 0 8px #ff6e40;">7</div>
+      <div style="font-size:8px;color:#ff6e40;">CRITICAL</div>
+    </div>
+    <div style="border:1px solid #00ff4133;padding:8px;">
+      <div style="opacity:0.5;font-size:9px;">NODES COMPROMISED</div>
+      <div style="font-size:18px;text-shadow:0 0 8px #00ff41;">247 / 1,024</div>
+      <div style="font-size:8px;">■■■■■■□□□□ 24%</div>
+    </div>
+    <div style="border:1px solid #00ff4133;padding:8px;">
+      <div style="opacity:0.5;font-size:9px;">DATA EXFILTRATED</div>
+      <div style="font-size:18px;text-shadow:0 0 8px #00ff41;">2.4 GB</div>
+      <div style="font-size:8px;">■■■■□□□□□□ 40%</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>可视化组件</h3>
+  <div style="display:flex;gap:8px;font-family:monospace;font-size:10px;color:#00ff41;">
+    <div style="flex:1;border:1px solid #00ff4133;padding:8px;">
+      <div style="opacity:0.5;margin-bottom:4px;">网络拓扑图</div>
+      Canvas 绘制节点+连线，点击节点触发入侵动画，红色闪烁警告
+    </div>
+    <div style="flex:1;border:1px solid #00ff4133;padding:8px;">
+      <div style="opacity:0.5;margin-bottom:4px;">流量波形图</div>
+      实时滚动的折线图，模拟网络流量，异常时变红
+    </div>
+    <div style="flex:1;border:1px solid #00ff4133;padding:8px;">
+      <div style="opacity:0.5;margin-bottom:4px;">威胁矩阵</div>
+      网格热力图，颜色深浅表示威胁等级，随机更新
+    </div>
+  </div>
+</div>

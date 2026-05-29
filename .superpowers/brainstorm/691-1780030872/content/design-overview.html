@@ -1,0 +1,61 @@
+<h2>设计方案总览</h2>
+<p class="subtitle">黑客模拟器 — 模块架构与数据流</p>
+
+<div style="background:#0a0a0a;border:1px solid #00ff4133;padding:20px;font-family:monospace;color:#00ff41;margin-bottom:20px;">
+  <div style="text-align:center;margin-bottom:15px;font-size:14px;text-shadow:0 0 8px #00ff41;">HackSim v1.0 — 系统架构</div>
+
+  <div style="display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px;font-size:10px;">
+    <!-- 输入层 -->
+    <div style="border:1px solid #00ff4144;padding:8px;">
+      <div style="text-align:center;opacity:0.6;margin-bottom:6px;">INPUT LAYER</div>
+      <div style="border:1px solid #00ff4122;padding:4px;margin-bottom:4px;">📷 Webcam</div>
+      <div style="border:1px solid #00ff4122;padding:4px;margin-bottom:4px;">🎤 Mic</div>
+      <div style="border:1px solid #00ff4122;padding:4px;margin-bottom:4px;">⌨️ Keyboard</div>
+      <div style="border:1px solid #00ff4122;padding:4px;">🖱️ Mouse</div>
+    </div>
+
+    <!-- 处理层 -->
+    <div style="border:1px solid #00ff4144;padding:8px;">
+      <div style="text-align:center;opacity:0.6;margin-bottom:6px;">PROCESSING LAYER</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+        <div style="border:1px solid #00ff4133;padding:4px;">MediaPipe<br>Face Mesh</div>
+        <div style="border:1px solid #00ff4133;padding:4px;">MediaPipe<br>Hands</div>
+        <div style="border:1px solid #00ff4133;padding:4px;">Web Speech<br>API</div>
+        <div style="border:1px solid #00ff4133;padding:4px;">Event<br>Handlers</div>
+      </div>
+    </div>
+
+    <!-- 核心层 -->
+    <div style="border:1px solid #00ff4144;padding:8px;">
+      <div style="text-align:center;opacity:0.6;margin-bottom:6px;">CORE ENGINE</div>
+      <div style="border:1px solid #00ff4122;padding:4px;margin-bottom:4px;">React State</div>
+      <div style="border:1px solid #00ff4122;padding:4px;margin-bottom:4px;">Zustand</div>
+      <div style="border:1px solid #00ff4122;padding:4px;">Event Bus</div>
+    </div>
+  </div>
+
+  <!-- 渲染层 -->
+  <div style="margin-top:10px;border:1px solid #00ff4144;padding:8px;font-size:10px;">
+    <div style="text-align:center;opacity:0.6;margin-bottom:6px;">RENDERING LAYER</div>
+    <div style="display:flex;gap:4px;">
+      <div style="flex:2;border:1px solid #00ff4133;padding:4px;text-align:center;">🌍 Three.js Earth<br><span style="opacity:0.5;">攻击线路 · 粒子 · 光晕</span></div>
+      <div style="flex:1;border:1px solid #00ff4133;padding:4px;text-align:center;">👤 Face Canvas<br><span style="opacity:0.5;">面具叠加</span></div>
+      <div style="flex:1;border:1px solid #00ff4133;padding:4px;text-align:center;">💻 Terminal<br><span style="opacity:0.5;">打字机效果</span></div>
+      <div style="flex:1;border:1px solid #00ff4133;padding:4px;text-align:center;">📊 Metrics<br><span style="opacity:0.5;">数据可视化</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>技术选型</h3>
+  <table style="width:100%;color:#00ff41;font-family:monospace;font-size:12px;border-collapse:collapse;">
+    <tr style="border-bottom:1px solid #00ff4133;"><td style="padding:6px;opacity:0.6;">框架</td><td style="padding:6px;">React 18 + TypeScript</td></tr>
+    <tr style="border-bottom:1px solid #00ff4133;"><td style="padding:6px;opacity:0.6;">3D 引擎</td><td style="padding:6px;">Three.js + @react-three/fiber</td></tr>
+    <tr style="border-bottom:1px solid #00ff4133;"><td style="padding:6px;opacity:0.6;">人脸识别</td><td style="padding:6px;">MediaPipe Face Mesh</td></tr>
+    <tr style="border-bottom:1px solid #00ff4133;"><td style="padding:6px;opacity:0.6;">手势识别</td><td style="padding:6px;">MediaPipe Hands</td></tr>
+    <tr style="border-bottom:1px solid #00ff4133;"><td style="padding:6px;opacity:0.6;">语音命令</td><td style="padding:6px;">Web Speech API (SpeechRecognition)</td></tr>
+    <tr style="border-bottom:1px solid #00ff4133;"><td style="padding:6px;opacity:0.6;">状态管理</td><td style="padding:6px;">Zustand</td></tr>
+    <tr style="border-bottom:1px solid #00ff4133;"><td style="padding:6px;opacity:0.6;">样式</td><td style="padding:6px;">Tailwind CSS + CSS Modules</td></tr>
+    <tr><td style="padding:6px;opacity:0.6;">构建</td><td style="padding:6px;">Vite</td></tr>
+  </table>
+</div>
