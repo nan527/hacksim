@@ -1,17 +1,13 @@
-import './App.css'
+import { Dashboard } from './components/Layout/Dashboard'
 
 function App() {
   return (
-    <div className="w-full h-full flex items-center justify-center bg-[#0a0a0a]">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold matrix-glow animate-pulse">
-          HackSim v1.0
-        </h1>
-        <p className="mt-4 text-sm animate-blink">
-          Initializing system...
-        </p>
-      </div>
-    </div>
+    <Dashboard
+      earth={<div className="flex items-center justify-center h-full text-sm opacity-30">[Earth Module]</div>}
+      face={<div className="flex items-center justify-center h-full text-sm opacity-30">[Face Module]</div>}
+      metrics={<div className="flex items-center justify-center h-full text-sm opacity-30">[Metrics Module]</div>}
+      terminal={<div className="flex items-center justify-center h-full text-sm opacity-30">[Terminal Module]</div>}
+    />
   )
 }
 
