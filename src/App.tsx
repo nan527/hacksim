@@ -8,6 +8,7 @@ import { Terminal } from './components/Terminal/Terminal'
 import { MetricsPanel } from './components/Metrics/MetricsPanel'
 import { FaceCanvas } from './components/FaceMask/FaceCanvas'
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts'
+import { useMediaPipeHands } from './hooks/useMediaPipeHands'
 
 function EarthScene() {
   return (
@@ -22,6 +23,7 @@ function EarthScene() {
 
 function App() {
   useKeyboardShortcuts()
+  useMediaPipeHands()
 
   return (
     <Dashboard
