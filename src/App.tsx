@@ -6,6 +6,8 @@ import { CityMarkers } from './components/Earth/CityMarkers'
 import { AttackLines } from './components/Earth/AttackLines'
 import { Terminal } from './components/Terminal/Terminal'
 import { MetricsPanel } from './components/Metrics/MetricsPanel'
+import { NetworkGraph } from './components/Metrics/NetworkGraph'
+import { WaveformChart } from './components/Metrics/WaveformChart'
 import { FaceCanvas } from './components/FaceMask/FaceCanvas'
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts'
 import { useMediaPipeHands } from './hooks/useMediaPipeHands'
@@ -31,7 +33,16 @@ function App() {
     <Dashboard
       earth={<EarthScene />}
       face={<FaceCanvas />}
-      metrics={<MetricsPanel />}
+      metrics={
+        <div className="h-full flex flex-col">
+          <div className="flex-1">
+            <MetricsPanel />
+          </div>
+          <div className="h-[100px]">
+            <WaveformChart />
+          </div>
+        </div>
+      }
       terminal={<Terminal />}
     />
   )
