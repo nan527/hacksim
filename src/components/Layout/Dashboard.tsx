@@ -1,4 +1,5 @@
 import { ReactNode } from 'react'
+import { CodeRain } from './CodeRain'
 
 interface DashboardProps {
   earth: ReactNode
@@ -10,6 +11,8 @@ interface DashboardProps {
 export function Dashboard({ earth, face, metrics, terminal }: DashboardProps) {
   return (
     <div className="h-screen w-screen flex flex-col p-2 gap-2">
+      <CodeRain />
+      <div className="relative z-10 flex flex-col flex-1 gap-2">
       {/* Top section: Earth + Right sidebar */}
       <div className="flex flex-1 gap-2 min-h-0">
         {/* Earth - main visual */}
@@ -46,6 +49,7 @@ export function Dashboard({ earth, face, metrics, terminal }: DashboardProps) {
           TERMINAL // root@hacksim
         </div>
         {terminal}
+      </div>
       </div>
     </div>
   )
