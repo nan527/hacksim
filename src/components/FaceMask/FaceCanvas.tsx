@@ -1,15 +1,9 @@
 import { useRef, useEffect } from 'react'
 import { useMediaPipeFace } from '../../hooks/useMediaPipeFace'
 import { useHackSimStore } from '../../store/useHackSimStore'
+import hackMaskImg from '../../assets/hack-mask.png'
 
-const MASK_SVGS: Record<string, string> = {
-  anonymous: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-    <ellipse cx="100" cy="100" rx="70" ry="90" fill="#1a1a1a" stroke="#00ff41" stroke-width="2"/>
-    <ellipse cx="75" cy="80" rx="15" ry="20" fill="#0a0a0a" stroke="#00ff41" stroke-width="1.5"/>
-    <ellipse cx="125" cy="80" rx="15" ry="20" fill="#0a0a0a" stroke="#00ff41" stroke-width="1.5"/>
-    <path d="M 60 130 Q 100 160 140 130" fill="none" stroke="#00ff41" stroke-width="2"/>
-    <path d="M 100 40 L 90 20 L 110 20 Z" fill="#00ff41"/>
-  </svg>`,
+const MASK_SVG: Record<string, string> = {
   skull: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
     <ellipse cx="100" cy="90" rx="65" ry="75" fill="#e0e0e0" stroke="#333" stroke-width="2"/>
     <ellipse cx="75" cy="75" rx="18" ry="22" fill="#0a0a0a"/>
@@ -48,15 +42,21 @@ export function FaceCanvas() {
   const landmarksRef = useMediaPipeFace(videoRef)
 
   useEffect(() => {
-    const svg = MASK_SVGS[currentMask]
-    const blob = new Blob([svg], { type: 'image/svg+xml' })
-    const url = URL.createObjectURL(blob)
     const img = new Image()
     img.onload = () => {
       maskImgRef.current = img
     }
-    img.src = url
-    return () => URL.revokeObjectURL(url)
+    if (currentMask === 'anonymous') {
+      img.src = hackMaskImg
+    } else {
+      const svg = MASK_SVG[currentMask]
+      if (svg) {
+        const blob = new Blob([svg], { type: 'image/svg+xml' })
+        const url = URL.createObjectURL(blob)
+        img.src = url
+        return () => URL.revokeObjectURL(url)
+      }
+    }
   }, [currentMask])
 
   useEffect(() => {
@@ -81,8 +81,8 @@ export function FaceCanvas() {
 
         const cx = (left.x + right.x) / 2 * canvas.width
         const cy = (top.y + bottom.y) / 2 * canvas.height
-        const faceWidth = Math.abs(right.x - left.x) * canvas.width * 1.5
-        const faceHeight = Math.abs(bottom.y - top.y) * canvas.height * 1.8
+        const faceWidth = Math.abs(right.x - left.x) * canvas.width * 2.2
+        const faceHeight = Math.abs(bottom.y - top.y) * canvas.height * 2.2
 
         ctx.save()
         ctx.translate(cx, cy)

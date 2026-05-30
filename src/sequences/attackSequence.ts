@@ -22,14 +22,14 @@ export function runAttackSequence() {
   }
 
   const messages = [
-    { text: '[*] Initiating global attack sequence...', type: 'warning' as const },
-    { text: '[*] Deploying payload to 12 nodes...', type: 'output' as const },
-    { text: '[+] Node 1 compromised', type: 'success' as const },
-    { text: '[+] Node 2 compromised', type: 'success' as const },
-    { text: '[!] Firewall detected on Node 3', type: 'warning' as const },
-    { text: '[+] Bypassing firewall...', type: 'output' as const },
-    { text: '[+] All nodes compromised', type: 'success' as const },
-    { text: '[!] SYSTEM COMPROMISED', type: 'error' as const },
+    { text: '[*] 启动全球攻击序列...', type: 'warning' as const },
+    { text: '[*] 向 12 个节点部署载荷...', type: 'output' as const },
+    { text: '[+] 节点 1 已攻陷', type: 'success' as const },
+    { text: '[+] 节点 2 已攻陷', type: 'success' as const },
+    { text: '[!] 节点 3 检测到防火墙', type: 'warning' as const },
+    { text: '[+] 正在绕过防火墙...', type: 'output' as const },
+    { text: '[+] 所有节点已攻陷', type: 'success' as const },
+    { text: '[!] 系统已被入侵', type: 'error' as const },
   ]
 
   messages.forEach((msg, i) => {

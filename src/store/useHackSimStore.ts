@@ -27,6 +27,13 @@ export interface MetricsData {
   totalData: number
 }
 
+interface HandGestureData {
+  handCenter: { x: number; y: number } | null
+  pinchDistance: number | null
+  gesture: string | null
+  lastAction: string | null
+}
+
 interface HackSimStore {
   // Earth
   isPaused: boolean
@@ -60,6 +67,10 @@ interface HackSimStore {
   gestureEnabled: boolean
   toggleVoice: () => void
   toggleGesture: () => void
+
+  // Hand gesture data
+  handGesture: HandGestureData
+  setHandGesture: (data: Partial<HandGestureData>) => void
 }
 
 export const useHackSimStore = create<HackSimStore>((set) => ({
@@ -111,4 +122,9 @@ export const useHackSimStore = create<HackSimStore>((set) => ({
   toggleVoice: () => set((state) => ({ voiceEnabled: !state.voiceEnabled })),
   toggleGesture: () =>
     set((state) => ({ gestureEnabled: !state.gestureEnabled })),
+
+  // Hand gesture data
+  handGesture: { handCenter: null, pinchDistance: null, gesture: null, lastAction: null },
+  setHandGesture: (data) =>
+    set((state) => ({ handGesture: { ...state.handGesture, ...data } })),
 }))

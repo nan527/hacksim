@@ -1,70 +1,55 @@
 import { useState, useRef, useEffect } from 'react'
 import { useHackSimStore } from '../../store/useHackSimStore'
+import { runAttackSequence } from '../../sequences/attackSequence'
+import { runCrackSequence } from '../../sequences/crackSequence'
+import { runScanSequence } from '../../sequences/scanSequence'
+import { runDownloadSequence } from '../../sequences/downloadSequence'
 
 const COMMANDS: Record<string, (args: string[]) => { text: string; type: string }[]> = {
   help: () => [
-    { text: 'Available commands:', type: 'output' },
-    { text: '  hack --target [IP]    - Simulate penetration attack', type: 'output' },
-    { text: '  scan --network        - Simulate network scan', type: 'output' },
-    { text: '  crack --password      - Password cracking animation', type: 'output' },
-    { text: '  download --files      - Fake file transfer', type: 'output' },
-    { text: '  shield --up           - Activate firewall', type: 'output' },
-    { text: '  clear                 - Clear terminal', type: 'output' },
-    { text: '  help                  - Show this help', type: 'output' },
+    { text: '可用命令:', type: 'output' },
+    { text: '  hack --target [IP]    - 模拟渗透攻击', type: 'output' },
+    { text: '  scan --network        - 模拟网络扫描', type: 'output' },
+    { text: '  crack --password      - 密码破解动画', type: 'output' },
+    { text: '  download --files      - 模拟文件传输', type: 'output' },
+    { text: '  shield --up           - 激活防火墙', type: 'output' },
+    { text: '  clear                 - 清屏', type: 'output' },
+    { text: '  help                  - 显示帮助', type: 'output' },
   ],
   hack: (args) => {
     const target = args[1] || '192.168.1.1'
     return [
       { text: `nmap -sV ${target}`, type: 'input' },
-      { text: 'Starting Nmap 7.94...', type: 'output' },
-      { text: `Scanning ${target}...`, type: 'output' },
+      { text: '启动 Nmap 7.94...', type: 'output' },
+      { text: `扫描 ${target}...`, type: 'output' },
       { text: '[■■■■■■■■■■■■■■■■■■■■] 100%', type: 'output' },
-      { text: `Host ${target} is up`, type: 'success' },
+      { text: `主机 ${target} 已上线`, type: 'success' },
       { text: `ssh root@${target}`, type: 'input' },
       { text: 'password: ********', type: 'output' },
-      { text: 'Access Granted', type: 'success' },
+      { text: '访问已授权', type: 'success' },
       { text: './exploit --payload=reverse_shell', type: 'input' },
-      { text: '[*] Sending payload...', type: 'warning' },
-      { text: '[+] Shell obtained!', type: 'success' },
+      { text: '[*] 发送载荷...', type: 'warning' },
+      { text: '[+] 已获取 Shell!', type: 'success' },
     ]
   },
-  scan: () => [
-    { text: 'nmap -sn 192.168.1.0/24', type: 'input' },
-    { text: 'Scanning 256 hosts...', type: 'output' },
-    { text: '[■■■■■■■■■■■■■■■■■■■■] 100%', type: 'output' },
-    { text: 'Found 47 active hosts', type: 'success' },
-    { text: 'PORT     STATE  SERVICE', type: 'output' },
-    { text: '22/tcp   open   ssh', type: 'output' },
-    { text: '80/tcp   open   http', type: 'output' },
-    { text: '443/tcp  open   https', type: 'output' },
-    { text: '3306/tcp open   mysql', type: 'warning' },
-  ],
-  crack: () => [
-    { text: 'hydra -l admin -P /usr/share/wordlists/rockyou.txt', type: 'input' },
-    { text: 'Attempting login: admin', type: 'output' },
-    { text: 'aX9#kL2$mN', type: 'output' },
-    { text: 'p@ssw0rd!', type: 'output' },
-    { text: 'admin123', type: 'output' },
-    { text: 'R00t#2026!', type: 'success' },
-    { text: '[ACCESS GRANTED] Password: R00t#2026!', type: 'success' },
-  ],
-  download: () => [
-    { text: 'scp -r target:/classified/ ./loot/', type: 'input' },
-    { text: 'DOWNLOADING: SECRET_PLANS.pdf [2.4MB]', type: 'output' },
-    { text: '[■■■■■■■■■■■■■■■■■■■■] 100%', type: 'output' },
-    { text: 'DOWNLOADING: CLASSIFIED.docx [1.8MB]', type: 'output' },
-    { text: '[■■■■■■■■■■■□□□□□□□□] 67%', type: 'output' },
-    { text: '[■■■■■■■■■■■■■■■■■■■■] 100%', type: 'output' },
-    { text: 'DOWNLOADING: PASSWORDS.db [0.5MB]', type: 'output' },
-    { text: '[■■■■■■■■■■■■■■■■■■■■] 100%', type: 'output' },
-    { text: 'Transfer complete. 3 files (4.7MB)', type: 'success' },
-  ],
+  scan: () => {
+    runScanSequence()
+    return []
+  },
+  crack: () => {
+    runCrackSequence()
+    return []
+  },
+  download: () => {
+    runDownloadSequence()
+    return []
+  },
   shield: () => [
     { text: 'iptables -F && iptables -A INPUT -j DROP', type: 'input' },
-    { text: '[FIREWALL] Flushing old rules...', type: 'output' },
-    { text: '[FIREWALL] Loading new ruleset...', type: 'output' },
+    { text: '[防火墙] 清除旧规则...', type: 'output' },
+    { text: '[防火墙] 加载新规则集...', type: 'output' },
     { text: '[■■■■■■■■■■■■■■■■■■■■] 100%', type: 'output' },
-    { text: '[SHIELD ACTIVE] All inbound blocked', type: 'success' },
+    { text: '[防护已激活] 所有入站连接已阻止', type: 'success' },
   ],
   clear: () => [],
 }
@@ -95,7 +80,24 @@ export function Terminal() {
       return
     }
 
-    const handler = COMMANDS[command]
+    // Support Chinese shortcuts
+    const chineseMap: Record<string, string> = {
+      '攻击': 'hack',
+      '入侵': 'hack',
+      '扫描': 'scan',
+      '探测': 'scan',
+      '破解': 'crack',
+      '密码': 'crack',
+      '下载': 'download',
+      '窃取': 'download',
+      '防护': 'shield',
+      '防御': 'shield',
+      '清除': 'clear',
+      '帮助': 'help',
+    }
+    const mapped = chineseMap[command] || command
+
+    const handler = COMMANDS[mapped]
     if (handler) {
       const outputs = handler(parts)
       outputs.forEach((line, i) => {
@@ -104,7 +106,7 @@ export function Terminal() {
         }, i * 200)
       })
     } else {
-      addTerminalLine({ text: `bash: ${command}: command not found`, type: 'error' })
+      addTerminalLine({ text: `bash: ${command}: 命令未找到`, type: 'error' })
     }
 
     setInput('')
@@ -122,20 +124,20 @@ export function Terminal() {
 
   return (
     <div className="h-full flex flex-col p-3 pt-8">
-      <div ref={terminalRef} className="flex-1 overflow-y-auto text-xs leading-relaxed">
+      <div ref={terminalRef} className="flex-1 overflow-y-auto text-xs leading-relaxed font-mono">
         {terminalHistory.map((line) => (
           <div key={line.id} className={lineColor(line.type)}>
             {line.text}
           </div>
         ))}
       </div>
-      <div className="flex items-center text-xs mt-1">
+      <div className="flex items-center text-xs mt-1 font-mono">
         <span className="text-[#00ff41] mr-2">root@hacksim:~#</span>
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && handleCommand(input)}
-          className="flex-1 bg-transparent outline-none text-[#00ff41] caret-[#00ff41]"
+          className="flex-1 bg-transparent outline-none text-[#00ff41] caret-[#00ff41] font-mono"
           autoFocus
         />
         <span className="animate-[blink_1s_infinite]">█</span>

@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
-import { useHackSimStore, MaskType } from '../store/useHackSimStore'
+import { useHackSimStore } from '../store/useHackSimStore'
+import type { MaskType } from '../store/useHackSimStore'
 import { runAttackSequence } from '../sequences/attackSequence'
 import { runCrackSequence } from '../sequences/crackSequence'
 import { runScanSequence } from '../sequences/scanSequence'

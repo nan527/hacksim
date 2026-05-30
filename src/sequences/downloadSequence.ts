@@ -18,7 +18,7 @@ export function runDownloadSequence() {
   files.forEach((file) => {
     setTimeout(() => {
       store.addTerminalLine({
-        text: `DOWNLOADING: ${file.name} [${file.size}]`,
+        text: `正在下载: ${file.name} [${file.size}]`,
         type: 'output',
       })
     }, delay)
@@ -34,14 +34,14 @@ export function runDownloadSequence() {
     }
 
     setTimeout(() => {
-      store.addTerminalLine({ text: `  [+] ${file.name} complete`, type: 'success' })
+      store.addTerminalLine({ text: `  [+] ${file.name} 下载完成`, type: 'success' })
     }, delay)
     delay += 300
   })
 
   setTimeout(() => {
     store.addTerminalLine({
-      text: `Transfer complete. ${files.length} files (9.0MB)`,
+      text: `传输完成。${files.length} 个文件 (9.0MB)`,
       type: 'success',
     })
     store.setActiveSequence(null)
